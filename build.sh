@@ -10,6 +10,9 @@ cat > CineLatch.app/Contents/Info.plist <<'XML'
 <key>CFBundleIdentifier</key><string>ai.llcortex.cinelatch</string>
 <key>CFBundleExecutable</key><string>CineLatch</string>
 <key>CFBundleName</key><string>CineLatch</string>
+<key>CineLatchAuthor</key><string>Nishchay</string>
+<key>CineLatchAuthorURL</key><string>https://github.com/nishchay7pixels</string>
+<key>NSHumanReadableCopyright</key><string>Created by Nishchay · © 2026 llcortex.ai</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>CineLatch.icns</string>
 <key>CFBundleShortVersionString</key><string>1.1.1</string>

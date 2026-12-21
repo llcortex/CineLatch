@@ -106,19 +106,37 @@ extension App: NSMenuItemValidation {
         panel.messageText = "CineLatch"
         panel.informativeText = "Version " + version
         panel.icon = NSApp.applicationIconImage
-        let website = NSButton(title:"by llcortex.ai",target:self,action:#selector(visitWebsite))
-        website.isBordered=false
-        website.attributedTitle=NSAttributedString(string:website.title,attributes:[
-            .foregroundColor:NSColor.linkColor,.underlineStyle:NSUnderlineStyle.single.rawValue,
-            .font:NSFont.systemFont(ofSize:14)])
-        website.sizeToFit()
-        website.toolTip="https://llcortex.ai"
-        panel.accessoryView=website
+        let credits = NSStackView()
+        credits.orientation = .vertical
+        credits.alignment = .centerX
+        credits.spacing = 6
+        if let author = Bundle.main.object(forInfoDictionaryKey: "CineLatchAuthor") as? String,
+           let profile = Bundle.main.object(forInfoDictionaryKey: "CineLatchAuthorURL") as? String {
+            credits.addArrangedSubview(creditLink("Author · " + author, url: profile))
+        }
+        credits.addArrangedSubview(creditLink("by llcortex.ai", url: "https://llcortex.ai"))
+        credits.setFrameSize(credits.fittingSize)
+        panel.accessoryView = credits
         panel.addButton(withTitle:"OK")
         panel.runModal()
     }
-    @objc func visitWebsite() {
-        NSWorkspace.shared.open(URL(string:"https://llcortex.ai")!)
+
+    private func creditLink(_ title: String, url: String) -> NSButton {
+        let button = NSButton(title: title, target: self, action: #selector(openCredit(_:)))
+        button.isBordered = false
+        button.attributedTitle = NSAttributedString(string: title, attributes: [
+            .foregroundColor: NSColor.linkColor, .underlineStyle: NSUnderlineStyle.single.rawValue,
+            .font: NSFont.systemFont(ofSize: 14)])
+        button.identifier = NSUserInterfaceItemIdentifier(url)
+        button.toolTip = url
+        button.sizeToFit()
+        return button
+    }
+
+    @objc func openCredit(_ sender: NSButton) {
+        guard let value = sender.identifier?.rawValue, let url = URL(string: value),
+              url.scheme == "https" else { return }
+        NSWorkspace.shared.open(url)
     }
 
     @objc func documentation() {
