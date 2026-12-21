@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>CineLatch</title>
+<link rel="stylesheet" href="style.css">
+<body class="home"><header><div class="brand"><img src="Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png" width="32" height="32" alt=""><span>CineLatch<small>by llcortex.ai</small></span></div>
+<button id="home" title="Welcome to CineLatch">Projects</button><select id="projects" title="Open project"><option>New project</option></select><span class="space"></span>
+<button id="relink" hidden>Relink missing video…</button><button id="import">＋　New Project</button><button id="export" class="primary">Export MP4　↑</button></header>
+<main>
+<aside><div class="row"><h2>Story</h2><small id="count"></small><span class="space"></span><button id="draft">Auto cut</button></div>
+<div id="story"></div><button id="add">＋　Add at source playhead</button></aside>
+<section><div class="row center"><div class="tabs"><button id="source">Source</button><button id="short" class="on">Short</button><button id="result" hidden>Export</button></div></div>
+<div id="stage"><div id="viewport"><video playsinline preload="auto"></video><div id="subtitle"></div></div></div>
+<div class="row center transport"><button id="prev" title="Previous clip">◀︎│</button><button id="play">▶︎</button><button id="next" title="Next clip">│▶︎</button><span id="time"></span></div>
+</section>
+<aside id="inspector"><div class="row"><h2>Clip settings</h2><span class="space"></span><button id="undo" title="Undo last edit">↶ Undo</button></div>
+<div class="pair"><label>In · seconds<input type="number" step=".1" min="0" id="start"></label><label>Out · seconds<input type="number" step=".1" id="end"></label></div>
+<div class="row"><button id="markIn">Set in</button><button id="markOut">Set out</button><button id="split">Split</button></div>
+<hr>
+<div class="row"><h3>Captions</h3><span class="space"></span><input type="color" id="accent" title="Highlight colour"><input type="checkbox" id="captions" title="Show captions"></div>
+<textarea id="caption" rows="3" maxlength="120" placeholder="Type a caption"></textarea>
+<div class="row"><small id="type"></small><span class="space"></span><button id="reset">Use transcript</button></div>
+<hr>
+<div class="row"><h3>Framing</h3><span class="space"></span><label>Follow face <input id="auto" type="checkbox"></label></div>
+<input type="range" id="focus" min="0" max="1" step=".005" aria-label="Horizontal focal point">
+<label class="row">Transition<span class="space"></span><select id="transition"><option value="cut">Straight cut</option><option value="dip">Dip to black</option></select></label>
+<label class="row">Sound effect<span class="space"></span><input type="checkbox" id="sound"></label>
+<hr><div class="row"><button id="up">↑</button><button id="down">↓</button><span class="space"></span><button id="remove">Remove clip</button></div>
+</aside></main>
+<footer><div class="row"><h3 id="lane">Short timeline</h3><small id="length"></small><span class="space"></span><small id="notice"></small><button id="show">Show in Finder</button></div>
+<div id="track"><canvas id="ruler"></canvas><div id="film"></div><canvas id="wave"></canvas><div id="head"></div></div>
+<div class="row bottom"><small>1080 × 1920　·　30 fps　·　H.264 / AAC</small><span class="space"></span><small id="saved">Edits save locally</small></div></footer>
+<div id="empty">
+ <div id="welcome">
+  <div class="intro">
+   <img width="94" height="94" alt="" src="Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png">
+   <h1>CineLatch</h1><p>by llcortex.ai</p>
+   <button class="primary" id="first">＋　New Project <kbd>⌘N</kbd></button>
+   <button id="open"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 19V5h7l2 3h10v3M2 20l3-9h18l-3 9Z"/></svg>Open Project <kbd>⌘O</kbd></button>
+   <small>Version 1.1.0</small>
+  </div>
+  <div class="library"><h2>Recent projects</h2><div id="recent"></div>
+  <p id="libraryHint"></p></div>
+ </div>
+</div>
+<dialog id="options"><h2 id="question">Import video</h2><p id="help">Analyse the full video on this Mac and create an editable first cut.</p>
+<label id="languages">Spoken language<select id="lang"><option value="auto">Detect automatically</option><option value="hi">Hindi / Hinglish</option><option value="en">English</option></select></label>
+<label>Target length in seconds · up to 180<input type="number" min="6" max="180" value="60" id="limit"></label>
+<div class="row"><button id="cancel">Cancel</button><span class="space"></span><button id="go" class="primary">Choose video…</button></div></dialog>
+<dialog id="progress"><progress></progress><p id="message"></p></dialog>
+<dialog id="alert"><h2 id="subject"></h2><p id="reason"></p><div class="row"><button id="find">Show in Finder</button><span class="space"></span><button id="ok" class="primary">Done</button></div></dialog>
+<script src="app.js"></script></html>

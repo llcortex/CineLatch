@@ -1,0 +1,18 @@
+# Editing a Short in CineLatch
+## 1. Create or open a project
+Choose File → New Project (⌘N). Select the spoken language and a target length from 6 to 180 seconds, then choose a video. Name the project and choose where to save it. The default is ~/Movies/CineLatch. Each .cinelatch package holds the timeline, analysis and preview. Keep the original video available for full-quality export. CineLatch creates a local preview, analyses speech and faces, and builds an editable first cut. Keep the original video in place for export.
+Open a recent project from the welcome screen, choose File → Open (⌘O), or double-click a .cinelatch project in Finder. Edits save automatically. File → Save (⌘S) saves immediately. Use Save As (⇧⌘S) to make a separate copy or convert an older project. If the original moves, choose File → Relink Media and select it again.
+## 2. Find the right opening
+Use Source to watch the original footage. Click or drag on its timeline to find a moment. Add at source playhead inserts up to three seconds after the selected clip. Use the arrows in Clip settings to move your strongest moment to the top of Story.
+Choose Short to play the assembled sequence. Press Space to play or pause. The waveform shows where the audio gets louder or quieter.
+## 3. Trim and reorder
+Select a clip in Story. Enter its start and end in seconds or move the playhead and choose Set in or Set out. Split divides the clip at the playhead. Remove clip affects only the timeline. Use Undo to reverse a recent change in this session.
+Auto cut creates a new sequence from the source analysis. It replaces the current sequence, including manual clip adjustments.
+## 4. Check captions and framing
+Review names and mixed-language speech. Typing in the caption box replaces that clip’s timed transcript with a single caption. Split a long clip before adding shorter captions. Use transcript restores the timed text. The colour swatch changes the highlighted word.
+Follow face centres the vertical crop on a detected face. Turn it off to set the horizontal position manually. Choose a straight cut or dip to black and enable a sound effect where it helps the transition.
+## 5. Export an MP4
+Choose File → Export (⌘E) or Export MP4. Pick a name and destination outside the Projects folder, then click Export. The output is a 1080 × 1920 vertical MP4 with H.264 video and AAC audio. Enabled captions are embedded in the picture.
+Last export plays the rendered version. CineLatch keeps a local copy in the project so you can move your exported file. Export again after changing your timeline.
+## 6. Close CineLatch
+Choose File → Exit or press ⌘Q. Wait for any import or export to finish. CineLatch opens the welcome screen on launch.
