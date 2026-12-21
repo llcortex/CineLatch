@@ -1,8 +1,20 @@
-# CineLatch 1.1.0
+# CineLatch 1.1.1
 
 A local video editor for Apple silicon Macs by [llcortex.ai](https://llcortex.ai). Turn long videos into vertical Shorts with automatic drafts, face tracking and captions.
 
-## Quick start
+## Install on a Mac
+
+[Download CineLatch 1.1.1 for Apple silicon](https://github.com/llcortex/CineLatch/releases/download/v1.1.1/CineLatch-1.1.1-arm64.dmg) · [Release notes and SHA-256 checksum](https://github.com/llcortex/CineLatch/releases/tag/v1.1.1)
+
+This preview targets macOS 14 or later on M-series Macs. It is ad-hoc signed and has no Apple notarization. macOS may block opening it. Review [Apple’s guidance](https://support.apple.com/en-us/102445) and verify the source and checksum before deciding whether to open it.
+
+1. Open the disk image, drag CineLatch into Applications and eject the image.
+2. Open CineLatch from Applications. Choose **Download & Install**. Allow several minutes, a network connection and 3 GB free for setup.
+3. Create a new project or open a saved project. Keep your original media available for export.
+
+The first launch downloads about 800 MB of prebuilt dependencies and models. No Homebrew, Xcode or ChatGPT account is needed for this installation. Micromamba installs the environment from conda-forge. The installer verifies pinned downloads and stores tools, models, settings and previews in `~/Library/Application Support/CineLatch`. Project packages default to `~/Movies/CineLatch`. Setup logs can contain local paths. Avoid sharing them publicly.
+
+## Build from source
 
 Install Apple’s Command Line Tools and Homebrew. From Terminal, run
 
@@ -50,11 +62,15 @@ Projects.swift and packages.py handle project storage. Menus.swift defines the n
 
 Requires Apple command-line build tools, Python 3.13 with a .venv here, Homebrew FFmpeg with libx264, libass and zscale, and whisper.cpp. Python dependencies are in requirements.txt. Models in this installation are OpenCV Zoo face_detection_yunet_2023mar.onnx as face.onnx, ggml-large-v3-turbo-q5_0.bin as speech/turbo.bin and ggml-silero-v6.2.0.bin as speech/vad.bin. Run .venv/bin/python tests.py for unit tests. smoke.py reimports the active proxy in a temporary folder and tests rendering with spoken Hindi. Projects contain private media and transcripts.
 
-## Setting up another Mac
+## Setting up another Mac from source
 
 Extract the source zip in a writable folder. Install Apple's command line tools and Homebrew on an Apple Silicon Mac. Run `bash setup.command` inside the CineLatch folder. This downloads dependencies and roughly 550 MB of models, then compiles locally. There is no ChatGPT dependency. The install script has not been tested on a second Mac. Keep CineLatch.app in this folder. Do not share your live Projects directory with other users.
 
 Use `.venv/bin/python audit.py` for a read-only timeline report. It lists each source range, detected faces and displayed caption text. Use it to review transcription errors and compare the cut against the original. Automatic edits rank candidate speech segments and move the top-scoring opening to the front. Remaining selected moments play in source order. Auto cut does not reason about the complete narrative. Review the cut before publishing.
+
+## Build the preview disk image
+
+Run `bash release.sh` on Apple silicon with Swift and the macOS command line tools installed. The script stages an explicit file list, signs locally, creates a DMG, verifies it and writes a SHA-256 checksum. The last line prints the output path. This process does not notarize the app.
 
 ## License
 

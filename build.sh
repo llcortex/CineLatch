@@ -12,8 +12,8 @@ cat > CineLatch.app/Contents/Info.plist <<'XML'
 <key>CFBundleName</key><string>CineLatch</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>CineLatch.icns</string>
-<key>CFBundleShortVersionString</key><string>1.1.0</string>
-<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.1.1</string>
+<key>CFBundleVersion</key><string>5</string>
 <key>CFBundleDocumentTypes</key><array><dict>
 <key>CFBundleTypeName</key><string>CineLatch Project</string>
 <key>CFBundleTypeRole</key><string>Editor</string>
@@ -38,5 +38,5 @@ cat > CineLatch.app/Contents/Info.plist <<'XML'
 XML
 mkdir -p .swift-cache
 cp CineLatch.swift .swift-cache/main.swift
-swiftc -module-cache-path "$PWD/.swift-cache" .swift-cache/main.swift Menus.swift Projects.swift -o CineLatch.app/Contents/MacOS/CineLatch
+swiftc -module-cache-path "${SWIFT_CACHE:-$PWD/.swift-cache}" .swift-cache/main.swift Menus.swift Projects.swift Installer.swift -o CineLatch.app/Contents/MacOS/CineLatch
 codesign -s - --force CineLatch.app

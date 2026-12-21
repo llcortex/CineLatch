@@ -2,7 +2,7 @@ import Cocoa
 import WebKit
 import UniformTypeIdentifiers
 
-let root = Bundle.main.bundleURL.deletingLastPathComponent()
+
 let lib = root.appendingPathComponent("Projects")
 let current = root.appendingPathComponent("current.json")
 func json(_ url:URL) -> Any? {
@@ -25,6 +25,9 @@ class App:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationD
     var selected=""
     var task:Process?
     func applicationDidFinishLaunching(_ notification:Notification) {
+        prepareEditor()
+    }
+    func showEditor() {
         let config=WKWebViewConfiguration()
         config.userContentController.add(self,name:"cinelatch")
         config.mediaTypesRequiringUserActionForPlayback=[]
@@ -75,7 +78,16 @@ class App:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationD
         let exportingDir=project(selected)
         let proc=Process();task=proc;busy=true
         proc.currentDirectoryURL=root
-        proc.executableURL=root.appendingPathComponent(".venv/bin/python")
+        proc.executableURL=root.appendingPathComponent(packaged ? "runtime-v1/bin/python" : ".venv/bin/python")
+        if packaged {
+            var env=ProcessInfo.processInfo.environment
+            env["PATH"]=root.appendingPathComponent("runtime-v1/bin").path+":/usr/bin:/bin:/usr/sbin:/sbin"
+            env["CINELATCH_PACKAGED"]="1"
+            env["PYTHONNOUSERSITE"]="1"
+            env.removeValue(forKey:"PYTHONPATH")
+            env.removeValue(forKey:"PYTHONHOME")
+            proc.environment=env
+        }
         proc.arguments=["-u","editor.py"]+args+(args.first=="import" ? []:["--project",selected])
         let output=Pipe(),err=Pipe();proc.standardOutput=output;proc.standardError=err
         send("work","Starting…")
@@ -143,8 +155,9 @@ class App:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationD
             }
         }catch{send("error",error.localizedDescription)}
     }
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool {true}
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool {window != nil}
     func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply{
+        if busy && web == nil {return .terminateCancel}
         if busy {send("error","Please let processing finish before closing.");return .terminateCancel}
         return .terminateNow
     }

@@ -3,7 +3,7 @@ import os,sys,subprocess as sp,json,math,time,uuid,re
 import numpy as np
 ROOT=Path(__file__).resolve().parent
 os.chdir(ROOT)
-os.environ['PATH']='/opt/homebrew/opt/ffmpeg-full/bin:/opt/homebrew/bin:/usr/local/bin:'+os.environ.get('PATH','')
+if not os.getenv('CINELATCH_PACKAGED'):os.environ['PATH']='/opt/homebrew/opt/ffmpeg-full/bin:/opt/homebrew/bin:/usr/local/bin:'+os.environ.get('PATH','')
 LIB=ROOT/'Projects'
 LIB.mkdir(exist_ok=True)
 def write(path,value):
@@ -19,6 +19,8 @@ def ff(*args,cwd=None):return run('ffmpeg','-nostdin','-y','-v','error',*args,cw
 def probe(src):return json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',src))
 def status(msg):print(msg,flush=True)
 def color(hdr):
+    if hdr and hdr!='arib-std-b67' and os.getenv('CINELATCH_PACKAGED'):
+        return 'scale=in_transfer=smpte2084:in_primaries=bt2020:in_color_matrix=bt2020:out_transfer=bt709:out_primaries=bt709:out_color_matrix=bt709,format=yuv420p'
     if hdr=='arib-std-b67' or hdr is True:
         return 'scale=in_color_matrix=bt2020:out_color_matrix=bt709,format=yuv420p,eq=saturation=1.24:contrast=1.08:gamma=1.08,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709'
     return ('zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=1,zscale=t=bt709:m=bt709:r=tv,' if hdr else '')+'format=yuv420p'

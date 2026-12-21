@@ -1,7 +1,7 @@
 """Transcribe locally. Word times within a phrase are estimated."""
 from pathlib import Path
 import json,sys,subprocess,tempfile,re,os
-os.environ['PATH']='/opt/homebrew/bin:/usr/local/bin:'+os.environ.get('PATH','')
+if not os.getenv('CINELATCH_PACKAGED'):os.environ['PATH']='/opt/homebrew/bin:/usr/local/bin:'+os.environ.get('PATH','')
 def recognize(wav,lang):
     with tempfile.TemporaryDirectory(dir=Path(wav).resolve().parent) as work:
         dest=Path(work)/'transcript'

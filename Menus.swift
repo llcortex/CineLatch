@@ -128,7 +128,7 @@ extension App: NSMenuItemValidation {
         panel.title="CineLatch Documentation"
         panel.isReleasedWhenClosed=false
         panel.minSize=NSSize(width:400,height:350)
-        panel.appearance=window.appearance
+        panel.appearance=window?.appearance
         let scroll=NSTextView.scrollableTextView()
         let text=scroll.documentView as! NSTextView
         text.isEditable=false
